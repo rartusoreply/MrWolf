@@ -1,0 +1,6 @@
+.env
+**/.env
+.azure/
+.venv/
+__pycache__/
+*.bak

@@ -1,0 +1,27 @@
+openapi: 3.0.0
+info:
+  title: Salva Specifica Funzionale
+  version: 1.0.0
+  description: Il trigger firmato completo è fornito solo da MRWOLF_SAVE_URL.
+servers:
+  - url: https://{powerAutomateHost}
+    variables:
+      powerAutomateHost: { default: replace-me.environment.api.powerplatform.com }
+paths:
+  /<save-trigger-path>:
+    post:
+      operationId: salva_specifica_funzionale
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, fileContent, featureName, team]
+              properties:
+                fileName: { type: string, description: "<CLIENTE>-<CRID>.md" }
+                fileContent: { type: string }
+                featureName: { type: string }
+                team: { type: string, enum: [BU1, BU2, BU3] }
+      responses:
+        "200": { description: Esito tecnico della scrittura; successo solo dopo verifica separata }

@@ -1,0 +1,12 @@
+{
+  "projectId": "de04e38a-9c8e-4d03-8c69-f2515729e514",
+  "hostedAgentDeployOptions": {
+    "deploymentMethod": "zip",
+    "zipPackageMode": "remote",
+    "zipRuntime": "python_3_14",
+    "zipEntryPoint": [
+      "python3",
+      "mrwolf-test/src/agent-framework-agent-basic-responses/main.py"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+openapi: 3.0.0
+info:
+  title: Verifica Esistenza File
+  version: 2.0.0
+  description: Il trigger firmato completo è fornito solo da MRWOLF_VERIFY_URL.
+servers:
+  - url: https://{powerAutomateHost}
+    variables:
+      powerAutomateHost: { default: replace-me.environment.api.powerplatform.com }
+paths:
+  /<verify-trigger-path>:
+    post:
+      operationId: verificaEsistenzaFile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [team, subfolder, fileName]
+              properties:
+                team: { type: string, enum: [BU1, BU2, BU3] }
+                subfolder: { type: string, description: TEMP oppure cliente canonico }
+                fileName: { type: string }
+      responses:
+        "200":
+          description: Esito
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  esiste: { type: boolean }
+                  path: { type: string }
+                  lastModified: { type: string }
+        "400": { description: Richiesta non valida }
+        "404": { description: Non trovato }
+        "500": { description: Errore interno }

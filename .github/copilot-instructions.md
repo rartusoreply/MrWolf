@@ -1,0 +1,3 @@
+- Rispondi in italiano, in modo professionale e schematico.
+- Se un'informazione non è verificabile, dichiaralo invece di inventarla.
+- Non perdere informazioni presenti nei documenti sorgente.

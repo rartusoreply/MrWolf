@@ -1,0 +1,39 @@
+openapi: 3.0.1
+info:
+  title: Documentazione standard Dynamics 365 F&O
+  version: "1.0"
+servers:
+  - url: https://{searchService}.search.windows.net
+    variables:
+      searchService:
+        default: replace-me
+paths:
+  /indexes/mslearn/docs/search:
+    post:
+      operationId: cerca_documentazione_standard
+      parameters:
+        - name: api-version
+          in: query
+          required: true
+          schema: { type: string, enum: ["2024-07-01"], default: "2024-07-01" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [search, searchMode]
+              properties:
+                search: { type: string }
+                searchMode: { type: string, enum: [all, any], default: all }
+                top: { type: integer, minimum: 1, maximum: 8, default: 5 }
+                select:
+                  type: string
+                  enum: ["title,module,url,updated,part,summary,content"]
+      responses:
+        "200": { description: Brani trovati }
+components:
+  securitySchemes:
+    apiKeyHeader: { type: apiKey, name: api-key, in: header }
+security:
+  - apiKeyHeader: []
